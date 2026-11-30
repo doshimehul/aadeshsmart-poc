@@ -143,7 +143,10 @@ export default function RecordingsPage() {
         setElapsed(duration); setTake(saved); setPhase("review");
         try { await saveTake(saved); } catch { setError("Recording is ready, but this browser could not save a recovery copy. Keep this page open until upload succeeds."); }
       };
-      startedAtRef.current = Date.now(); recorder.start(1000); setPhase("recording");
+      // Let the browser finalize one complete container when recording stops.
+      // Periodic MediaRecorder chunks can carry discontinuous timestamps in
+      // mobile browsers when the page is backgrounded or the device is locked.
+      startedAtRef.current = Date.now(); recorder.start(); setPhase("recording");
       timerRef.current = setInterval(() => setElapsed(Math.floor((Date.now() - startedAtRef.current) / 1000)), 500);
     } catch (cause) {
       const name = cause instanceof DOMException ? cause.name : "";
