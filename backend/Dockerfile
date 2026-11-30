@@ -5,6 +5,11 @@ FROM python:3.11-slim
 # Set working directory inside the container
 WORKDIR /app
 
+# Normalize timestamp-discontinuous WebM recordings before transcription.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
 # Install Python dependencies first
 COPY requirements.txt .
 

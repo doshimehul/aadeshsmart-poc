@@ -1,4 +1,6 @@
 import logging
+import subprocess
+import tempfile
 from pathlib import Path
 from uuid import UUID
 
@@ -85,7 +87,31 @@ class RecordingProcessingService:
     def _run_transcription(self, recording: Recording) -> None:
         self._set_stage(recording.recording_id, RecordingStatus.TRANSCRIBING)
         audio_path = self._storage_root / recording.file_name
-        transcript = self._transcription.transcribe(str(audio_path), recording.mime_type)
+        if audio_path.suffix.lower() == ".webm":
+            # Mobile WebM recordings can contain a large PTS gap even though
+            # the encoded Opus packets are contiguous. Rebuild the timeline
+            # from decoded samples so the provider sees the actual audio span.
+            with tempfile.TemporaryDirectory(prefix="aadeshsmart-audio-") as temp_dir:
+                normalized_path = Path(temp_dir) / "recording.wav"
+                try:
+                    subprocess.run(
+                        [
+                            "ffmpeg", "-v", "error", "-y", "-i", str(audio_path),
+                            "-map", "0:a:0", "-vn", "-af", "asetpts=N/SR/TB",
+                            "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le",
+                            str(normalized_path),
+                        ],
+                        check=True,
+                        capture_output=True,
+                        text=True,
+                        timeout=120,
+                    )
+                except (OSError, subprocess.SubprocessError) as exc:
+                    details = getattr(exc, "stderr", "") or str(exc)
+                    raise RuntimeError(f"Could not normalize WebM recording timestamps: {details.strip()}") from exc
+                transcript = self._transcription.transcribe(str(normalized_path), "audio/wav")
+        else:
+            transcript = self._transcription.transcribe(str(audio_path), recording.mime_type)
         if not transcript.strip():
             raise ValueError("Transcription provider returned empty text")
         self._repository.persist_transcript(recording.recording_id, transcript)
