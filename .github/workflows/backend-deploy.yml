@@ -1,0 +1,54 @@
+
+name: Deploy Backend to EC2
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+      - 'docker-compose.yml'
+      - 'compose.production.yml'
+
+  workflow_dispatch:
+
+concurrency:
+  group: backend-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Backend
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          fingerprint: ${{ secrets.EC2_HOST_FINGERPRINT }}
+
+          script: |
+            set -e
+
+            cd /home/ubuntu/aadeshsmart-poc
+
+            echo "Fetching latest code..."
+
+            git pull --ff-only origin main
+
+            echo "Building backend..."
+
+            docker compose build backend
+
+            echo "Restarting backend..."
+
+            docker compose up -d --no-deps api
+
+            echo "Checking deployment..."
+
+            docker compose ps backend
+
+            echo "Backend deployment completed!"
