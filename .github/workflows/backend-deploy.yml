@@ -58,6 +58,6 @@ jobs:
 
             echo "Checking deployment..."
 
-            docker compose ps backend
+            docker compose ps api
 
             echo "Backend deployment completed!"
