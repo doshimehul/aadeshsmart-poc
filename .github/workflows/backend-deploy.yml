@@ -8,7 +8,7 @@ on:
     paths:
       - 'backend/**'
       - 'docker-compose.yml'
-      - 'compose.production.yml'
+      - 'compose.yml'
 
   workflow_dispatch:
 
@@ -22,6 +22,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Verify EC2 SSH fingerprint
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+        run: |
+          ssh-keyscan -T 5 -t ed25519 "$EC2_HOST" 2>/dev/null \
+            | ssh-keygen -lf - -E sha256
+
       - name: Deploy to EC2
         uses: appleboy/ssh-action@v1.2.2
         with:
@@ -39,11 +46,11 @@ jobs:
 
             git pull --ff-only origin main
 
-            echo "Building backend..."
+            echo "Building API..."
 
-            docker compose build backend
+            docker compose build api
 
-            echo "Restarting backend..."
+            echo "Restarting API..."
 
             docker compose up -d --no-deps api
 
