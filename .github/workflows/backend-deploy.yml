@@ -22,11 +22,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Verify EC2 SSH fingerprint
+      - name: Debug EC2 host keys
         env:
           EC2_HOST: ${{ secrets.EC2_HOST }}
         run: |
-          ssh-keyscan -T 5 -t ed25519 "$EC2_HOST" 2>/dev/null \
+          echo "EC2 Host: $EC2_HOST"
+
+          ssh-keyscan -T 5 -t ed25519,ecdsa,rsa "$EC2_HOST" 2>/dev/null \
             | ssh-keygen -lf - -E sha256
 
       - name: Deploy to EC2
