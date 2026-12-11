@@ -194,7 +194,7 @@ export default function RecordingsPage() {
   return <main className="workspace-page">
     <header className="page-heading">
       <div><span className="eyebrow">Shree Pantnagar Sangh</span>
-      <p>શ્રી ઘાટકોપર જૈન શ્વે. મુ તપા. સંઘ, ચિંતામણી પાર્શ્વનાથ જિનાલય પંતનગર  </p>
+      <p>શ્રી ઘાટકોપર જૈન શ્વે. મુ. તપા. સંઘ,શ્રી ચિંતામણી પાર્શ્વનાથ જિનાલય પંતનગર  </p>
       <h2>Aadesh Announcements </h2>
       </div>
       <div className="workspace-stats" aria-label="Recording summary"><div><strong>{recordings.length}</strong><span>Listed</span></div><div><strong>{processedCount}</strong><span>Processed</span></div><div><strong>{needsAttentionCount}</strong><span>Needs attention</span></div></div>
