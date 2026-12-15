@@ -164,7 +164,8 @@
 .dock-actions{display:flex;gap:8px;margin-top:9px}
 .dock-actions button{min-height:39px;flex:1;border-radius:9px;font:700 11px 'DM Sans',sans-serif;cursor:pointer}
 .dock-secondary{border:1px solid #dfe5df;background:#fff;color:#536257}
-.dock-stop{border:0;background:var(--ws-orange);color:#fff}
+.recording-dock .dock-actions .dock-stop{border:0;background:#f04b13;color:#fff}
+.recording-dock .dock-actions .dock-stop:hover{background:#d9400d}
 .dock-review audio{display:block;width:100%;height:37px;margin:5px 0}
 .dock-review-meta{color:#818a82;font-size:9px;overflow-wrap:anywhere}
 .dock-upload{display:flex;align-items:center;gap:10px;margin-top:8px;color:#69766d;font-size:10px}
@@ -195,8 +196,7 @@
  .mobile-recorder-header{height:54px;margin:-25px -16px 22px;padding:0 20px;display:flex;align-items:center;gap:30px;background:#fff;border-bottom:1px solid #e7eaf0}
  .menu-button{width:28px;height:30px;padding:5px 1px;border:0;background:transparent;display:grid;align-content:center;gap:4px}
  .menu-button i{display:block;width:25px;height:3px;border-radius:2px;background:#3c4350}
- .mobile-aadesh-mark{display:flex;align-items:center;gap:6px;font-family:Manrope,sans-serif}
+ .mobile-aadesh-mark{display:flex;align-items:center;gap:7px;font-family:Manrope,sans-serif;overflow:visible;padding-right:4px}
  .aadesh-waveform{width:39px;height:29px;display:block;flex:0 0 auto}
- .mobile-aadesh-mark strong{font-size:22px;letter-spacing:-1.5px;color:#4b16c8}
- .mobile-aadesh-mark strong{background:linear-gradient(100deg,#4b16c8 0 48%,#f04b13 48% 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
+ .mobile-aadesh-mark strong{display:inline-block;padding:0 3px 2px 0;font-size:22px;line-height:1.15;letter-spacing:-.5px;background:linear-gradient(100deg,#4b16c8 0 48%,#f04b13 48% 100%);background-clip:text;-webkit-background-clip:text;color:transparent}
 }
