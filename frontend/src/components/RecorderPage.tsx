@@ -195,7 +195,7 @@ export default function RecordingsPage() {
     <div className="mobile-recorder-header" aria-label="AadeshSmart"><button type="button" className="menu-button" aria-label="Menu"><i/><i/><i/></button><span className="mobile-aadesh-mark" aria-hidden="true"><svg className="aadesh-waveform" viewBox="0 0 120 84" role="img"><rect x="2" y="31" width="13" height="22" rx="6.5" fill="#4b16c8"/><rect x="25" y="17" width="14" height="50" rx="7" fill="#4b16c8"/><rect x="49" y="4" width="15" height="76" rx="7.5" fill="#f04b13"/><rect x="75" y="17" width="14" height="50" rx="7" fill="#f04b13"/><rect x="101" y="31" width="13" height="22" rx="6.5" fill="#f04b13"/></svg><strong>AS</strong></span></div>
     <header className="page-heading">
       <div><span className="eyebrow">Shree Pantnagar Sangh</span>
-      <p>શ્રી ઘાટકોપર જૈન શ્વે. મુ. તપા. સંઘ,શ્રી ચિંતામણી પાર્શ્વનાથ જિનાલય પંતનગર  </p>
+      <p>શ્રી ઘાટકોપર જૈન શ્વે. મુ. તપા. સંઘ, શ્રી ચિંતામણી પાર્શ્વનાથ જિનાલય પંતનગર  </p>
       <h2>Aadesh Announcements </h2>
       </div>
       <div className="workspace-stats" aria-label="Recording summary"><div><strong>{recordings.length}</strong><span>Listed</span></div><div><strong>{processedCount}</strong><span>Processed</span></div><div><strong>{needsAttentionCount}</strong><span>Needs attention</span></div></div>
