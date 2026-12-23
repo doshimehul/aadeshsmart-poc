@@ -4,8 +4,8 @@ router = APIRouter(prefix="/test", tags=["test"])
 
 
 @router.get("/hotels", summary="Return sample hotel data")
-def get_test_hotels() -> list[dict[str, str | float]]:
-    return [
+def get_test_hotels() -> dict[str, list[dict[str, str | float]]]:
+    return {"data": [
         {
             "image_url": "https://images.example.com/hotels/lotus-palace.jpg",
             "hotel_id": "hotel-001",
@@ -27,4 +27,4 @@ def get_test_hotels() -> list[dict[str, str | float]]:
             "short_description": "A convenient city hotel close to shopping and dining.",
             "rating": 4.2,
         },
-    ]
+    ]}
